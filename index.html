@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaillant Maçonnerie — Maçon à Évron, Mayenne</title>
+<meta name="description" content="Vaillant Maçonnerie, entreprise de maçonnerie générale à Évron (53). Rénovation, construction neuve, carrelage, dallage, béton imprimé. Devis gratuit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C1B19;
+    --ink-soft:#2A2825;
+    --sand:#EDE7DD;
+    --paper:#F5F1E8;
+    --red:#B3272D;
+    --red-deep:#8A1F24;
+    --clay:#8C4A34;
+    --grey:#8A867C;
+    --line:#3A3733;
+    --line-light:#D8D0C1;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Public Sans',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:1.08;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  /* Brick running-bond pattern — signature element, used as texture & divider */
+  .brick-band{
+    height:26px;
+    width:100%;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 78px, var(--line) 78px 80px),
+      repeating-linear-gradient(90deg, transparent 40px 118px, var(--line) 118px 120px);
+    background-size:160px 13px, 160px 13px;
+    background-position:0 0, 0 13px;
+    background-color: var(--red-deep);
+    background-repeat:repeat;
+    position:relative;
+  }
+  .brick-band::before{
+    content:"";
+    position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg, transparent 0 12px, var(--line) 12px 13px);
+  }
+  .brick-band.light{background-color:var(--sand);}
+  .brick-band.light::before, .brick-band.light{--line:#C7BEA9;}
+
+  /* Badge aperçu */
+  .preview-badge{
+    position:fixed;
+    top:16px;right:16px;
+    z-index:999;
+    background:var(--red);
+    color:var(--paper);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    font-weight:500;
+    letter-spacing:0.03em;
+    padding:9px 14px;
+    border-radius:3px;
+    box-shadow:0 4px 14px rgba(0,0,0,.28);
+  }
+  @media(max-width:640px){
+    .preview-badge{top:auto;bottom:14px;right:14px;font-size:10.5px;padding:8px 11px;}
+  }
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;
+    max-width:1120px;margin:0 auto;
+  }
+  .logo{
+    display:flex;align-items:baseline;gap:8px;
+    font-family:'Oswald',sans-serif;
+    color:var(--paper);
+  }
+  .logo .mark{color:var(--red);font-size:26px;line-height:1;}
+  .logo .name{font-size:19px;font-weight:600;letter-spacing:0.02em;}
+  .logo .sub{font-size:10px;letter-spacing:0.18em;color:var(--grey);font-weight:500;display:block;margin-top:1px;}
+  nav.links{display:flex;gap:32px;align-items:center;}
+  nav.links a{
+    color:var(--sand);font-size:13.5px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;
+    padding:6px 0;border-bottom:2px solid transparent;transition:border-color .15s;
+  }
+  nav.links a:hover{border-color:var(--red);}
+  .tel-btn{
+    background:var(--red);color:var(--paper)!important;
+    padding:10px 18px;border-radius:2px;
+    font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;
+    border-bottom:none!important;white-space:nowrap;
+  }
+  .burger{display:none;}
+  @media(max-width:860px){
+    nav.links a:not(.tel-btn){display:none;}
+    .nav{padding:14px 20px;}
+  }
+
+  /* Hero */
+  .hero{
+    background:var(--ink);
+    color:var(--paper);
+    padding:88px 0 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; right:-8%; top:-10%;
+    width:520px;height:520px;
+    background:radial-gradient(circle, rgba(179,39,45,.16) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;color:var(--red);
+    letter-spacing:0.14em;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--red);display:inline-block;}
+  .hero h1{
+    font-size:clamp(38px,6vw,64px);
+    max-width:820px;
+    margin-bottom:22px;
+  }
+  .hero h1 span{color:var(--red);}
+  .hero p.lead{
+    font-size:17.5px;color:var(--line-light);max-width:560px;margin-bottom:36px;
+  }
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 26px;
+    font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;
+    border-radius:2px;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary{background:var(--red);color:var(--paper);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(179,39,45,.35);}
+  .btn-ghost{border:1px solid var(--line);color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--red);}
+  .hero-stats{
+    display:flex;gap:0;margin-top:56px;
+    border-top:1px solid var(--line);padding-top:28px;
+    max-width:640px;flex-wrap:wrap;
+  }
+  .stat{padding-right:40px;margin-right:40px;border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;margin-right:0;}
+  .stat .num{font-family:'Oswald',sans-serif;font-size:32px;color:var(--red);font-weight:600;}
+  .stat .label{font-size:12px;color:var(--grey);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;}
+
+  /* Section generic */
+  section{padding:76px 0;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-tag{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--red);
+    letter-spacing:0.12em;text-transform:uppercase;margin-bottom:12px;display:block;
+  }
+  .section-head h2{font-size:clamp(28px,4vw,40px);}
+  .section-head p{color:var(--grey);font-size:16px;margin-top:14px;max-width:560px;}
+
+  /* About */
+  .about{background:var(--paper);}
+  .about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;align-items:center;}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:40px;}}
+  .about-text p{color:var(--ink-soft);margin-bottom:16px;font-size:15.5px;}
+  .about-text p:last-child{margin-bottom:0;}
+  .founder-line{
+    display:flex;align-items:center;gap:14px;margin-top:28px;
+    padding-top:24px;border-top:1px solid var(--line-light);
+  }
+  .founder-line .initials{
+    width:46px;height:46px;border-radius:50%;
+    background:var(--ink);color:var(--red);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;flex-shrink:0;
+  }
+  .founder-line .name{font-weight:600;font-size:14.5px;}
+  .founder-line .role{font-size:12.5px;color:var(--grey);}
+
+  .wall-illustration{
+    aspect-ratio:4/5;
+    background:var(--ink);
+    border-radius:3px;
+    position:relative;
+    overflow:hidden;
+    display:flex;flex-direction:column;justify-content:flex-end;
+  }
+  .wall-illustration .bricks{flex:1;position:relative;}
+  .wall-illustration .bricks .row{
+    display:flex;height:16.6%;
+  }
+  .wall-illustration .bricks .row div{
+    flex:1;border:1px solid var(--ink);
+    background:linear-gradient(135deg, var(--clay), var(--red-deep));
+  }
+  .wall-illustration .bricks .row:nth-child(even){margin-left:-4.16%;}
+  .wall-illustration .caption{
+    background:var(--ink);color:var(--sand);
+    font-family:'JetBrains Mono',monospace;font-size:11px;
+    padding:12px 16px;letter-spacing:0.03em;
+    display:flex;justify-content:space-between;
+  }
+  .wall-illustration .caption b{color:var(--red);}
+
+  /* Services */
+  .services{background:var(--ink);color:var(--paper);}
+  .services .section-head p{color:var(--line-light);}
+  .services-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media(max-width:860px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:480px){.services-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--ink);padding:32px 24px;
+    transition:background .15s;
+  }
+  .service-card:hover{background:var(--ink-soft);}
+  .service-card .icon{width:34px;height:34px;color:var(--red);margin-bottom:20px;}
+  .service-card h3{font-size:16px;letter-spacing:0.01em;margin-bottom:10px;}
+  .service-card p{font-size:13.5px;color:var(--grey);}
+
+  /* Zone d'intervention */
+  .zone{background:var(--sand);}
+  .zone-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:center;}
+  @media(max-width:860px){.zone-grid{grid-template-columns:1fr;gap:36px;}}
+  .radius-map{
+    aspect-ratio:1/1;
+    border-radius:50%;
+    position:relative;
+    background:
+      radial-gradient(circle, transparent 0 24%, rgba(140,74,52,.10) 24% 25%, transparent 25% 49%, rgba(140,74,52,.10) 49% 50%, transparent 50% 74%, rgba(140,74,52,.10) 74% 75%, transparent 75%),
+      var(--paper);
+    border:1px solid var(--line-light);
+    max-width:340px;margin:0 auto;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .radius-map .center{
+    width:16px;height:16px;background:var(--red);border-radius:50%;
+    box-shadow:0 0 0 6px rgba(179,39,45,.18);
+    position:relative;
+  }
+  .radius-map .center::after{
+    content:"ÉVRON";
+    position:absolute;top:22px;left:50%;transform:translateX(-50%);
+    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;white-space:nowrap;color:var(--ink);
+  }
+  .radius-map .ring-label{
+    position:absolute;bottom:8%;left:50%;transform:translateX(-50%);
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--grey);
+    background:var(--sand);padding:2px 8px;
+  }
+  .commune-list{display:flex;flex-wrap:wrap;gap:10px;}
+  .commune-list span{
+    font-size:13.5px;padding:8px 14px;background:var(--paper);
+    border:1px solid var(--line-light);border-radius:2px;color:var(--ink-soft);
+  }
+
+  /* Avis */
+  .reviews{background:var(--paper);}
+  .review-header{
+    display:flex;align-items:center;gap:20px;margin-bottom:36px;flex-wrap:wrap;
+  }
+  .score{font-family:'Oswald',sans-serif;font-size:52px;color:var(--red);}
+  .stars{color:var(--red);font-size:18px;letter-spacing:2px;}
+  .review-sub{font-size:13px;color:var(--grey);}
+  .review-quote{
+    background:var(--ink);color:var(--paper);
+    padding:34px;border-radius:3px;position:relative;
+    font-size:16px;line-height:1.6;max-width:640px;
+  }
+  .review-quote .mark{color:var(--red);font-family:'Oswald',sans-serif;font-size:40px;line-height:0.5;display:block;margin-bottom:10px;}
+  .review-quote .who{margin-top:20px;font-size:13px;color:var(--grey);font-family:'JetBrains Mono',monospace;}
+
+  /* Contact */
+  .contact{background:var(--ink);color:var(--paper);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  @media(max-width:860px){.contact-grid{grid-template-columns:1fr;gap:40px;}}
+  .contact-item{display:flex;gap:16px;margin-bottom:26px;}
+  .contact-item .icon{width:22px;height:22px;color:var(--red);flex-shrink:0;margin-top:2px;}
+  .contact-item .label{font-size:11.5px;color:var(--grey);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;}
+  .contact-item .val{font-size:16px;font-weight:500;}
+  table.hours{width:100%;border-collapse:collapse;font-size:14px;}
+  table.hours td{padding:9px 0;border-bottom:1px solid var(--line);}
+  table.hours td:first-child{color:var(--grey);text-transform:capitalize;width:110px;}
+  table.hours td:last-child{font-family:'JetBrains Mono',monospace;font-size:13px;text-align:right;}
+  .form-note{
+    margin-top:32px;padding:22px;background:var(--ink-soft);border-left:2px solid var(--red);
+    font-size:14px;color:var(--line-light);
+  }
+
+  footer{
+    background:var(--ink);border-top:1px solid var(--line);
+    padding:26px 0;
+  }
+  .footer-row{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+    font-size:12px;color:var(--grey);
+  }
+  .footer-row .credit{font-family:'JetBrains Mono',monospace;color:#5f5c56;}
+</style>
+</head>
+<body>
+
+<div class="preview-badge">APERÇU · EXEMPLE NON OFFICIEL</div>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <span class="mark">▲</span>
+      <div>
+        <span class="name">Vaillant <span style="color:var(--red)">Maçonnerie</span></span>
+        <span class="sub">ÉVRON · MAYENNE</span>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#prestations">Prestations</a>
+      <a href="#zone">Zone d'intervention</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Contact</a>
+      <a class="tel-btn" href="tel:0636547520">06 36 54 75 20</a>
+    </nav>
+  </div>
+</header>
+
+<div class="brick-band"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Maçon à Évron depuis 2012</span>
+    <h1>Des chantiers solides,<br>menés par des <span>artisans du coin</span>.</h1>
+    <p class="lead">Rénovation, construction neuve, carrelage, dallage et béton imprimé : Vaillant Maçonnerie accompagne particuliers et professionnels dans un rayon de 40 km autour d'Évron.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="tel:0636547520">📞 06 36 54 75 20</a>
+      <a class="btn btn-ghost" href="#contact">Demander un devis gratuit</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">15+</div><div class="label">Ans d'expérience</div></div>
+      <div class="stat"><div class="num">6–9</div><div class="label">Maçons qualifiés</div></div>
+      <div class="stat"><div class="num">40km</div><div class="label">Zone d'intervention</div></div>
+      <div class="stat"><div class="num">5/5</div><div class="label">Avis clients</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <span class="section-tag">L'entreprise</span>
+      <h2 style="font-size:clamp(26px,3.4vw,34px);margin-bottom:20px;">Une maçonnerie familiale, <br>ancrée à Évron</h2>
+      <p>Depuis 2012, Vaillant Maçonnerie réalise tous types de travaux de maçonnerie générale et de gros œuvre pour les particuliers et les professionnels de la Mayenne : construction neuve, extension, rénovation, carrelage, dallage et béton imprimé.</p>
+      <p>Basée en zone industrielle du Bray, l'entreprise intervient dans un rayon de 40 km autour d'Évron — Laval, Sainte-Suzanne, Montsûrs, Mayenne, Bais et les communes voisines.</p>
+      <p>Une équipe de maçons qualifiés, un matériel professionnel, et un chantier suivi de A à Z, du premier coup de pioche à la finition.</p>
+      <div class="founder-line">
+        <div class="initials">AV</div>
+        <div>
+          <div class="name">Anthony Vaillant</div>
+          <div class="role">Gérant & fondateur</div>
+        </div>
+      </div>
+    </div>
+    <div class="wall-illustration">
+      <div class="bricks">
+        <div class="row"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="row"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="row"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="row"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="row"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="row"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      </div>
+      <div class="caption"><span>MAÇONNERIE GÉNÉRALE</span><b>ÉVRON — 53</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="brick-band"></div>
+
+<section class="services" id="prestations">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Prestations</span>
+      <h2>Tous vos travaux de maçonnerie</h2>
+      <p>Du gros œuvre à la finition, une seule entreprise pour suivre l'ensemble de votre chantier.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;max-width:1120px;">
+    <div class="services-grid">
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="10" width="18" height="10" rx="0.5"/><path d="M3 10l9-6 9 6"/><line x1="8" y1="20" x2="8" y2="10"/><line x1="13" y1="20" x2="13" y2="10"/><line x1="18" y1="20" x2="18" y2="10"/></svg>
+        <h3>Maçonnerie générale</h3>
+        <p>Construction neuve et gros œuvre, du terrassement à l'élévation des murs.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12l4-8h10l4 8"/><path d="M3 12v8h18v-8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
+        <h3>Rénovation</h3>
+        <p>Remise à neuf de bâtiments anciens, reprise de structure, réfection de murs.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+        <h3>Carrelage & dallage</h3>
+        <p>Pose de carrelage intérieur et extérieur, dallage de terrasses et allées.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20c2-1 3-3 3-5 0-3-2-4-2-7 0-2.5 2-4.5 4-5-1 2 0 3 1 3.5 2 1 4 3 4 6 0 3-2 5-4 6-1-1-1-2 0-3-2 0-4 2-4 4.5"/></svg>
+        <h3>Béton imprimé</h3>
+        <p>Revêtements décoratifs extérieurs, résistants et personnalisables.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l9 9-2 2-7-7-7 7-2-2z"/><path d="M6 12v7a1 1 0 001 1h10a1 1 0 001-1v-7"/></svg>
+        <h3>Agrandissement</h3>
+        <p>Extensions et surélévations pour gagner de l'espace sans déménager.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18"/><path d="M6 21V10l6-6 6 6v11"/><rect x="10" y="14" width="4" height="7"/></svg>
+        <h3>Maçonnerie de pierre</h3>
+        <p>Travail de la pierre locale pour murets, façades et restaurations.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/><line x1="9" y1="13" x2="15" y2="13"/></svg>
+        <h3>Terrassement</h3>
+        <p>Préparation de terrain et fondations avant tout démarrage de chantier.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 21V11a4 4 0 018 0v10"/><path d="M4 21h16"/><path d="M8 11h8"/></svg>
+        <h3>Rénovation de cheminée</h3>
+        <p>Reprise et remise en état de cheminées maçonnées.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="zone" id="zone">
+  <div class="wrap zone-grid">
+    <div class="radius-map">
+      <div class="center"></div>
+      <span class="ring-label">RAYON 40 KM</span>
+    </div>
+    <div>
+      <span class="section-tag">Zone d'intervention</span>
+      <h2 style="font-size:clamp(26px,3.4vw,34px);margin-bottom:16px;">Toute la Mayenne autour d'Évron</h2>
+      <p style="color:var(--ink-soft);margin-bottom:24px;font-size:15.5px;">Nous intervenons chez les particuliers et les professionnels dans un rayon de 40 km, notamment :</p>
+      <div class="commune-list">
+        <span>Évron</span><span>Laval</span><span>Sainte-Suzanne</span><span>Voutré</span>
+        <span>Montsûrs</span><span>Mayenne</span><span>Bais</span><span>Sillé-le-Guillaume</span>
+        <span>Villaines-la-Juhel</span><span>La Chapelle-Rainsoin</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="brick-band light"></div>
+
+<section class="reviews" id="avis">
+  <div class="wrap">
+    <div class="review-header">
+      <div class="score">5.0</div>
+      <div>
+        <div class="stars">★★★★★</div>
+        <div class="review-sub">Basé sur les avis Facebook — 458 abonnés</div>
+      </div>
+    </div>
+    <div class="review-quote">
+      <span class="mark">"</span>
+      Chantier sérieux, délais respectés et travail soigné. Une équipe qu'on recommande sans hésiter pour des travaux de maçonnerie dans le secteur d'Évron.
+      <div class="who">— Avis client, page Facebook Vaillant Maçonnerie</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="section-tag">Contact</span>
+      <h2 style="font-size:clamp(26px,3.4vw,34px);margin-bottom:32px;">Un projet en tête ?<br>Parlons-en.</h2>
+
+      <div class="contact-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <div><div class="label">Téléphone</div><div class="val"><a href="tel:0636547520">06 36 54 75 20</a></div></div>
+      </div>
+      <div class="contact-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+        <div><div class="label">E-mail</div><div class="val"><a href="mailto:vaillant.maconnerie@gmail.com">vaillant.maconnerie@gmail.com</a></div></div>
+      </div>
+      <div class="contact-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div><div class="label">Adresse</div><div class="val">3 ZI du Bray, 53600 Évron</div></div>
+      </div>
+
+      <div class="form-note">
+        Devis gratuit sous 48h — appelez directement ou laissez un message, Anthony vous rappelle personnellement.
+      </div>
+    </div>
+
+    <div>
+      <span class="section-tag">Horaires</span>
+      <table class="hours">
+        <tr><td>Lundi</td><td>08:00–12:00 · 17:00–20:00</td></tr>
+        <tr><td>Mardi</td><td>08:00–12:00 · 17:00–20:00</td></tr>
+        <tr><td>Mercredi</td><td>08:00–12:00 · 17:00–20:00</td></tr>
+        <tr><td>Jeudi</td><td>08:00–12:00 · 17:00–20:00</td></tr>
+        <tr><td>Vendredi</td><td>08:00–12:00 · 17:00–20:00</td></tr>
+        <tr><td>Samedi</td><td style="color:var(--grey)">Fermé</td></tr>
+        <tr><td>Dimanche</td><td style="color:var(--grey)">Fermé</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="brick-band"></div>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 Vaillant Maçonnerie — Évron, Mayenne</span>
+    <span class="credit">Aperçu réalisé par Jade Build</span>
+  </div>
+</footer>
+
+</body>
+</html>
